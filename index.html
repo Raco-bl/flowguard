@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1120" />
+  <title>FlowGuard — Stop Leaks &amp; Get Paid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --ink: #0f172a;
+      --ink-2: #334155;
+      --muted: #64748b;
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.14);
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --navy: #0b1120;
+      --navy-2: #162036;
+      --radius: 16px;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 26px -10px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding-bottom: 92px;
+      line-height: 1.5;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+
+    .topbar {
+      background: rgba(11, 17, 32, 0.96);
+      backdrop-filter: blur(12px);
+      color: #ffffff;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .brand { display: flex; align-items: center; gap: 11px; }
+
+    .logo-badge {
+      width: 38px; height: 38px; border-radius: 11px;
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      display: grid; place-items: center;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+      flex-shrink: 0;
+    }
+
+    .topbar h1 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+    .tagline { margin: 0; font-size: 11px; color: #94a3b8; font-weight: 500; }
+
+    .currency-wrap select {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      width: auto;
+      cursor: pointer;
+    }
+
+    .currency-wrap select option { color: var(--ink); background: #ffffff; }
+
+    .container { max-width: 720px; margin: 0 auto; padding: 16px 14px; }
+    .tab-panel { display: none; animation: fadeIn 0.18s ease; }
+    .tab-panel.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .alert-banner {
+      background: var(--amber-soft);
+      border: 1px solid #fde68a;
+      color: #92400e;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .alert-banner.show { display: block; }
+
+    .hero-panel {
+      background: linear-gradient(145deg, var(--navy) 0%, var(--navy-2) 60%, #1e293b 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 18px 34px -14px rgba(11, 17, 32, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .hero-top {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 12px; margin-bottom: 16px;
+    }
+
+    .hero-eyebrow {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+      color: #94a3b8; font-weight: 700; display: block;
+    }
+
+    .hero-big {
+      font-size: 32px; font-weight: 800; letter-spacing: -0.03em;
+      margin-top: 2px; display: block; color: #ffffff;
+    }
+
+    .hero-saved-pill {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      color: #6ee7b7;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .hero-subgrid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+      padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .hero-sublabel { display: block; font-size: 11px; color: #94a3b8; font-weight: 500; }
+    .hero-subval { display: block; font-size: 16px; font-weight: 700; color: #f8fafc; margin-top: 2px; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
+
+    .stat-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 15px; box-shadow: var(--shadow);
+    }
+
+    .stat-card.success { border-top: 3px solid var(--emerald); }
+    .stat-card.warning { border-top: 3px solid var(--amber); }
+
+    .stat-label { display: block; font-size: 12px; color: var(--muted); font-weight: 600; }
+    .stat-value { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; display: block; margin-top: 4px; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px; margin-bottom: 16px; box-shadow: var(--shadow);
+    }
+
+    .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 10px; }
+    .card h2 { margin: 0 0 12px; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+    .card-head h2 { margin: 0; }
+    .muted { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
+
+    .pill {
+      background: var(--surface-soft); border: 1px solid var(--border);
+      color: var(--ink-2); padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    }
+
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+
+    @media (min-width: 540px) {
+      .form-grid { grid-template-columns: 1fr 1fr; }
+      .field.full { grid-column: 1 / -1; }
+    }
+
+    .field label { display: block; font-size: 12px; font-weight: 600; color: var(--ink-2); margin-bottom: 5px; }
+
+    input, select, textarea {
+      width: 100%; padding: 11px 12px;
+      border: 1px solid var(--border-strong); border-radius: 11px;
+      font-size: 14px; font-family: inherit; color: var(--ink); background: #ffffff;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      border: none; border-radius: 11px; padding: 12px 15px;
+      font-size: 14px; font-weight: 600; font-family: inherit;
+      cursor: pointer; text-decoration: none; width: 100%;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.985); }
+    .btn-sm { padding: 7px 11px; font-size: 12px; width: auto; border-radius: 9px; }
+    .btn-primary { background: var(--primary); color: #ffffff; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25); }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-outline { background: #ffffff; color: var(--ink); border: 1px solid var(--border-strong); }
+    .btn-outline:hover { background: var(--surface-soft); }
+    .btn-danger-outline { background: #ffffff; color: var(--rose); border: 1px solid #fecdd3; }
+    .btn-danger-outline:hover { background: var(--rose-soft); }
+
+    .btn-group { display: grid; grid-template-columns: 1fr; gap: 9px; }
+    @media (min-width: 540px) { .btn-group { grid-template-columns: 1fr 1fr; } }
+
+    .list-stack { display: flex; flex-direction: column; gap: 10px; }
+
+    .item-row {
+      border: 1px solid var(--border); border-radius: 14px;
+      padding: 13px; background: var(--surface-soft);
+    }
+
+    .item-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .item-main { display: flex; align-items: center; gap: 11px; min-width: 0; }
+
+    .avatar {
+      width: 40px; height: 40px; border-radius: 11px;
+      display: grid; place-items: center; font-weight: 800; font-size: 13px; flex-shrink: 0;
+      background: var(--primary-soft); color: var(--primary); border: 1px solid rgba(37, 99, 235, 0.15);
+    }
+
+    .avatar.trial { background: var(--amber-soft); color: var(--amber); border-color: rgba(217, 119, 6, 0.2); }
+    .avatar.cancelled, .avatar.paused { background: var(--emerald-soft); color: var(--emerald); border-color: rgba(5, 150, 105, 0.2); }
+
+    .item-title { font-weight: 700; font-size: 14.5px; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .item-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .item-price { text-align: right; flex-shrink: 0; }
+    .item-price strong { display: block; font-size: 15px; font-weight: 800; }
+    .item-price span { font-size: 11px; color: var(--muted); }
+
+    .item-actions {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 7px;
+      margin-top: 11px; padding-top: 10px; border-top: 1px solid var(--border);
+    }
+
+    .status-select { width: auto; padding: 6px 10px; font-size: 12px; font-weight: 600; border-radius: 9px; }
+
+    .badge {
+      display: inline-flex; align-items: center; font-size: 10.5px; font-weight: 700;
+      padding: 2px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.03em;
+    }
+
+    .badge-active { background: var(--primary-soft); color: var(--primary); }
+    .badge-trial { background: var(--amber-soft); color: var(--amber); }
+    .badge-paused { background: #e2e8f0; color: var(--ink-2); }
+    .badge-cancelled { background: var(--emerald-soft); color: var(--emerald); }
+    .badge-paid { background: var(--emerald-soft); color: var(--emerald); }
+    .badge-unpaid { background: var(--rose-soft); color: var(--rose); }
+    .badge-urgent { background: var(--rose-soft); color: var(--rose); }
+
+    .script-preview {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 13px;
+      white-space: pre-wrap;
+      color: var(--ink);
+      margin: 10px 0;
+      font-family: inherit;
+    }
+
+    .line-items-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .line-items-stack { display: flex; flex-direction: column; gap: 10px; }
+
+    .line-item-row {
+      display: grid; grid-template-columns: 1fr 1.2fr auto; gap: 7px;
+      padding: 10px; background: var(--surface-soft); border: 1px solid var(--border); border-radius: 12px;
+    }
+
+    .line-item-row .li-desc { grid-column: 1 / -1; }
+
+    @media (min-width: 560px) {
+      .line-item-row { grid-template-columns: 2.3fr 0.7fr 1fr auto; align-items: center; }
+      .line-item-row .li-desc { grid-column: auto; }
+    }
+
+    .inv-total-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      background: var(--navy); color: #ffffff; padding: 13px 15px;
+      border-radius: 12px; font-size: 15px; font-weight: 600;
+    }
+
+    .inv-total-bar strong { font-size: 20px; font-weight: 800; }
+
+    .cashflow-rows { display: flex; flex-direction: column; gap: 11px; }
+    .cf-row { display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
+    .cf-row span { color: var(--ink-2); }
+    .divider { height: 1px; background: var(--border); margin: 4px 0; }
+    .total-row { font-size: 16px; font-weight: 800; }
+
+    .ratio-wrap {
+      margin-top: 14px; background: var(--surface-soft);
+      border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+    }
+
+    .ratio-labels {
+      display: flex; justify-content: space-between; font-size: 11.5px;
+      font-weight: 600; color: var(--muted); margin-bottom: 6px;
+    }
+
+    .ratio-bar { height: 10px; border-radius: 999px; background: #e2e8f0; overflow: hidden; display: flex; }
+    .ratio-in { background: var(--emerald); transition: width 0.3s ease; }
+    .ratio-out { background: var(--rose); transition: width 0.3s ease; }
+
+    .text-success { color: var(--emerald); }
+    .text-danger { color: var(--rose); }
+    .text-warning { color: var(--amber); }
+
+    .checklist-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 10px 12px; border: 1px solid var(--border); border-radius: 11px;
+      background: var(--surface-soft); cursor: pointer; font-size: 13.5px;
+    }
+
+    .checklist-item input[type="checkbox"] {
+      width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--primary); flex-shrink: 0;
+    }
+
+    .checklist-item.checked span { text-decoration: line-through; color: var(--muted); }
+
+    .promo-card { background: linear-gradient(145deg, var(--navy), #1e3a8a); color: #ffffff; border: none; }
+    .promo-card h2 { color: #ffffff; margin-bottom: 6px; }
+    .promo-card p { color: #cbd5e1; font-size: 13.5px; margin-top: 0; }
+    .promo-badge {
+      display: inline-block; background: rgba(255, 255, 255, 0.14); color: #bfdbfe;
+      font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      margin-bottom: 10px; letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    .promo-card .btn-light { background: #ffffff; color: var(--navy); font-weight: 700; }
+
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      z-index: 30;
+    }
+
+    .nav-btn {
+      background: none; border: none; padding: 6px 4px;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      font-size: 11px; font-weight: 600; font-family: inherit; color: var(--muted); cursor: pointer;
+    }
+
+    .nav-icon-pill { padding: 4px 16px; border-radius: 999px; display: grid; place-items: center; transition: background 0.15s ease; }
+    .nav-btn.active { color: var(--primary); font-weight: 700; }
+    .nav-btn.active .nav-icon-pill { background: var(--primary-soft); }
+
+    .toast {
+      position: fixed; bottom: 84px; left: 50%;
+      transform: translateX(-50%) translateY(8px);
+      background: var(--navy); color: #ffffff; padding: 10px 18px;
+      border-radius: 999px; font-size: 13px; font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 50; white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .empty-state {
+      text-align: center; color: var(--muted); font-size: 13px;
+      padding: 20px 12px; background: var(--surface-soft);
+      border-radius: 12px; border: 1px dashed var(--border-strong);
+    }
+
+    .print-only { display: none; }
+
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      body > *:not(#print-invoice-area) { display: none !important; }
+      #print-invoice-area {
+        display: block !important; padding: 28px; color: #0f172a;
+        font-family: "Plus Jakarta Sans", -apple-system, sans-serif;
+      }
+      .inv-sheet-banner {
+        display: flex; justify-content: space-between; align-items: flex-start;
+        background: #0b1120; color: #ffffff; padding: 22px 24px;
+        border-radius: 12px; margin-bottom: 24px;
+        -webkit-print-color-adjust: exact; print-color-adjust: exact;
+      }
+      .inv-sheet-table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+      .inv-sheet-table th {
+        background: #f1f5f9; font-size: 12px; text-transform: uppercase;
+        letter-spacing: 0.04em; color: #475569; padding: 10px 8px; text-align: left;
+        -webkit-print-color-adjust: exact; print-color-adjust: exact;
+      }
+      .inv-sheet-table td { border-bottom: 1px solid #e2e8f0; padding: 12px 8px; font-size: 14px; }
+      .inv-sheet-table th:last-child, .inv-sheet-table td:last-child,
+      .inv-sheet-table th:nth-child(2), .inv-sheet-table td:nth-child(2),
+      .inv-sheet-table th:nth-child(3), .inv-sheet-table td:nth-child(3) { text-align: right; }
+      .inv-sheet-totals { margin-left: auto; width: 260px; display: flex; flex-direction: column; gap: 6px; }
+      .inv-sheet-row { display: flex; justify-content: space-between; font-size: 14px; color: #334155; }
+      .inv-sheet-total-box {
+        background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px;
+        padding: 12px 14px; display: flex; justify-content: space-between;
+        font-size: 18px; font-weight: 800; margin-top: 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-badge" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="m9 12 2 2 4-4"/>
+        </svg>
+      </div>
+      <div>
+        <h1>FlowGuard</h1>
+        <p class="tagline">Stop leaks. Get paid.</p>
+      </div>
+    </div>
+    <div class="currency-wrap">
+      <label for="currencySelect" class="sr-only">Currency</label>
+      <select id="currencySelect" aria-label="Currency">
+        <option value="$">USD ($)</option>
+        <option value="KSh ">KES (KSh)</option>
+        <option value="€">EUR (€)</option>
+        <option value="£">GBP (£)</option>
+        <option value="₦">NGN (₦)</option>
+        <option value="₹">INR (₹)</option>
+        <option value="R ">ZAR (R)</option>
+        <option value="C$">CAD (C$)</option>
+        <option value="A$">AUD (A$)</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: LEAKS -->
+    <section id="tab-leaks" class="tab-panel active">
+      <div id="urgentBanner" class="alert-banner"></div>
+
+      <div class="hero-panel">
+        <div class="hero-top">
+          <div>
+            <span class="hero-eyebrow">Active Monthly Burn</span>
+            <strong id="statMonthlyBurn" class="hero-big">$0.00</strong>
+          </div>
+          <div class="hero-saved-pill">
+            Saved <span id="statSavedYear">$0.00</span>/yr
+          </div>
+        </div>
+        <div class="hero-subgrid">
+          <div>
+            <span class="hero-sublabel">Yearly Cost</span>
+            <strong id="statYearlyBurn" class="hero-subval">$0.00</strong>
+          </div>
+          <div>
+            <span class="hero-sublabel">5-Year Drain</span>
+            <strong id="statFiveYearBurn" class="hero-subval">$0.00</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 id="subFormTitle">Add Subscription or Free Trial</h2>
+          <button type="button" id="cancelSubEditBtn" class="btn btn-sm btn-outline" style="display:none;">Cancel Edit</button>
+        </div>
+        <form id="subForm" class="form-grid">
+          <input type="hidden" id="editSubId" value="" />
+          <div class="field full">
+            <label for="subName">Service Name</label>
+            <input type="text" id="subName" placeholder="e.g. Movie Streaming, Cloud Drive" required />
+          </div>
+          <div class="field">
+            <label for="subCost">Cost</label>
+            <input type="number" id="subCost" step="0.01" min="0" placeholder="10.00" required />
+          </div>
+          <div class="field">
+            <label for="subCycle">Billing Cycle</label>
+            <select id="subCycle">
+              <option value="monthly">Monthly</option>
+              <option value="weekly">Weekly</option>
+              <option value="quarterly">Quarterly (3 mo)</option>
+              <option value="yearly">Yearly</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="subStatus">Status</label>
+            <select id="subStatus">
+              <option value="active">Active (Keep)</option>
+              <option value="trial">Free Trial</option>
+              <option value="paused">Paused</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="subDate">Next Renewal / Trial End</label>
+            <input type="date" id="subDate" />
+          </div>
+          <div class="field full">
+            <button type="submit" id="subSubmitBtn" class="btn btn-primary">+ Add to Tracker</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Your Subscriptions</h2>
+          <span id="subCount" class="pill">0 items</span>
+        </div>
+        <div id="subList" class="list-stack"></div>
+      </div>
+
+      <div class="card">
+        <h2>Ready-to-Send Cancellation &amp; Refund Scripts</h2>
+        <p class="muted">Pick a subscription and script type below—FlowGuard fills in the details for you.</p>
+        <div class="form-grid">
+          <div class="field">
+            <label for="scriptType">Script Type</label>
+            <select id="scriptType">
+              <option value="emailCancel">1. Standard Cancellation</option>
+              <option value="refundReq">2. Unexpected Renewal Refund</option>
+              <option value="discountReq">3. Loyalty Discount Request</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="scriptSubSelect">Fill From Subscription</label>
+            <select id="scriptSubSelect">
+              <option value="">-- Enter manually --</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="scriptYourName">Your Name</label>
+            <input type="text" id="scriptYourName" placeholder="Your full name" />
+          </div>
+          <div class="field">
+            <label for="scriptSupportEmail">Company Support Email (optional)</label>
+            <input type="email" id="scriptSupportEmail" placeholder="support@company.com" />
+          </div>
+        </div>
+        <div id="scriptOutput" class="script-preview"></div>
+        <div class="btn-group">
+          <button type="button" id="copyScriptBtn" class="btn btn-primary">Copy Script</button>
+          <a id="mailtoScriptBtn" href="#" class="btn btn-outline">Open in Email App</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: INVOICES -->
+    <section id="tab-invoices" class="tab-panel">
+      <div class="stats-grid">
+        <div class="stat-card success">
+          <span class="stat-label">Paid Income</span>
+          <strong id="statPaidTotal" class="stat-value text-success">$0.00</strong>
+        </div>
+        <div class="stat-card warning">
+          <span class="stat-label">Pending (Owed)</span>
+          <strong id="statPendingTotal" class="stat-value text-warning">$0.00</strong>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 id="invFormTitle">Create Invoice</h2>
+          <button type="button" id="cancelInvEditBtn" class="btn btn-sm btn-outline" style="display:none;">Cancel Edit</button>
+        </div>
+        <form id="invForm" class="form-grid">
+          <input type="hidden" id="editInvId" value="" />
+          <div class="field">
+            <label for="bizName">Your Name / Studio</label>
+            <input type="text" id="bizName" placeholder="e.g. Apex Studio" required />
+          </div>
+          <div class="field">
+            <label for="bizEmail">Your Email / Contact</label>
+            <input type="text" id="bizEmail" placeholder="you@studio.com" />
+          </div>
+          <div class="field">
+            <label for="clientName">Client Name</label>
+            <input type="text" id="clientName" placeholder="e.g. Acme Media" required />
+          </div>
+          <div class="field">
+            <label for="clientEmail">Client Email</label>
+            <input type="text" id="clientEmail" placeholder="billing@acme.com" />
+          </div>
+          <div class="field">
+            <label for="invNumber">Invoice #</label>
+            <input type="text" id="invNumber" value="INV-1001" required />
+          </div>
+          <div class="field">
+            <label for="invDue">Due Date</label>
+            <input type="date" id="invDue" />
+          </div>
+          <div class="field full">
+            <div class="line-items-head">
+              <label>Line Items</label>
+              <button type="button" id="addLineBtn" class="btn btn-sm btn-outline">+ Add Item</button>
+            </div>
+            <div id="lineItemsContainer" class="line-items-stack"></div>
+          </div>
+          <div class="field">
+            <label for="invTax">Tax % (optional)</label>
+            <input type="number" id="invTax" min="0" max="100" step="0.1" value="0" />
+          </div>
+          <div class="field">
+            <label for="invNotes">Payment Instructions</label>
+            <input type="text" id="invNotes" placeholder="e.g. Pay via Grey / Payoneer / M-Pesa" />
+          </div>
+          <div class="field full inv-total-bar">
+            <span>Invoice Total</span>
+            <strong id="invLiveTotal">$0.00</strong>
+          </div>
+          <div class="field">
+            <button type="submit" id="invSubmitBtn" class="btn btn-primary">Save Invoice</button>
+          </div>
+          <div class="field">
+            <button type="button" id="previewPrintBtn" class="btn btn-outline">Save / Print PDF</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Saved Invoices</h2>
+          <span id="invCount" class="pill">0 invoices</span>
+        </div>
+        <div id="invList" class="list-stack"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: CASHFLOW & CHECKLIST -->
+    <section id="tab-cashflow" class="tab-panel">
+      <div class="card">
+        <h2>Your Money Snapshot</h2>
+        <div class="cashflow-rows">
+          <div class="cf-row">
+            <span>Paid Invoices (Money In)</span>
+            <strong id="cfMoneyIn" class="text-success">$0.00</strong>
+          </div>
+          <div class="cf-row">
+            <span>Pending Invoices (Owed to You)</span>
+            <strong id="cfPending" class="text-warning">$0.00</strong>
+          </div>
+          <div class="cf-row">
+            <span>Active Subscription Burn / Year</span>
+            <strong id="cfBurnYear" class="text-danger">-$0.00</strong>
+          </div>
+          <div class="cf-row">
+            <span>Recovered From Cuts / Year</span>
+            <strong id="cfRecoveredYear" class="text-success">+$0.00</strong>
+          </div>
+          <div class="divider"></div>
+          <div class="cf-row total-row">
+            <span>Net Position (Paid In − Yearly Burn)</span>
+            <strong id="cfNet">$0.00</strong>
+          </div>
+        </div>
+        <div class="ratio-wrap">
+          <div class="ratio-labels">
+            <span>Money In vs. Subscription Burn</span>
+            <span id="ratioText">No data yet</span>
+          </div>
+          <div class="ratio-bar">
+            <div id="ratioIn" class="ratio-in" style="width: 50%"></div>
+            <div id="ratioOut" class="ratio-out" style="width: 50%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Weekend Audit Checklist</h2>
+          <span id="checkProgress" class="pill">0 / 6 done</span>
+        </div>
+        <p class="muted">Tick off each place as you hunt down hidden recurring charges:</p>
+        <div id="checklistBox" class="list-stack"></div>
+      </div>
+
+      <div class="card">
+        <h2>1-Year Recovered Money Goal</h2>
+        <p class="muted">Give the money you saved a clear job so it doesn’t vanish.</p>
+        <div class="field">
+          <label for="goalInput">My Goal</label>
+          <input type="text" id="goalInput" placeholder="e.g. Emergency fund, pay debt, or buy laptop" />
+        </div>
+      </div>
+
+      <!-- Optional Ebook Banner: automatically appears once you paste your real Payhip/Selar URL in EBOOK_URL below -->
+      <div id="ebookCard" class="card promo-card" style="display:none;">
+        <span class="promo-badge">Complete System</span>
+        <h2>Stop the Leak — 30-Page Ebook</h2>
+        <p>Get the full bank &amp; app-store sweep guide, negotiation scripts, and printable worksheets.</p>
+        <a id="ebookLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-light">Get the Ebook + Pro Kit →</a>
+      </div>
+
+      <div class="card">
+        <h2>Export &amp; Private Backup</h2>
+        <p class="muted">100% private: all data stays only on this device. Export anytime to Excel/Sheets or backup file.</p>
+        <div class="btn-group">
+          <button type="button" id="csvBtn" class="btn btn-outline">Export Spreadsheet (.csv)</button>
+          <button type="button" id="exportBtn" class="btn btn-outline">Export Backup (.json)</button>
+          <label class="btn btn-outline file-btn">
+            Restore Backup (.json)
+            <input type="file" id="importInput" accept=".json" hidden />
+          </label>
+          <button type="button" id="clearBtn" class="btn btn-danger-outline">Reset All Data</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <button type="button" class="nav-btn active" data-tab="tab-leaks">
+      <span class="nav-icon-pill">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </span>
+      <span>Leaks</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="tab-invoices">
+      <span class="nav-icon-pill">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>
+      </span>
+      <span>Invoices</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="tab-cashflow">
+      <span class="nav-icon-pill">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+      </span>
+      <span>Cashflow</span>
+    </button>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="print-invoice-area" class="print-only"></div>
+
+  <script>
+    (() => {
+      // Paste your real Payhip/Selar ebook checkout URL here when live (leave "" to keep hidden):
+      const EBOOK_URL = "";
+
+      const STORAGE_KEY = "flowguard_real_v2";
+      const CHECKLIST_ITEMS = [
+        "Checked bank & card statements (last 3 months + 12-month scan for yearly bills)",
+        "Checked mobile money wallets, PayPal, and phone carrier billing",
+        "Checked Google Play / Apple Subscriptions & shared home devices",
+        "Searched all email inboxes for 'subscription', 'renewal', 'receipt', and 'trial'",
+        "Cancelled unused & duplicate plans and saved confirmation screenshots",
+        "Set 48-hour calendar alarms on any active free trials"
+      ];
+
+      let state = loadState();
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            return {
+              currency: p.currency || "$",
+              bizName: p.bizName || "",
+              bizEmail: p.bizEmail || "",
+              yourName: p.yourName || "",
+              goal: p.goal || "",
+              checklist: Array.isArray(p.checklist) ? p.checklist : [],
+              subs: Array.isArray(p.subs) ? p.subs : [],
+              invoices: Array.isArray(p.invoices) ? p.invoices : []
+            };
+          }
+        } catch (e) {}
+        return { currency: "$", bizName: "", bizEmail: "", yourName: "", goal: "", checklist: [], subs: [], invoices: [] };
+      }
+
+      function saveState() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      }
+
+      function initials(name) {
+        const parts = String(name || "FG").trim().split(/\s+/);
+        return (parts[0][0] + (parts[1] ? parts[1][0] : (parts[0][1] || ""))).toUpperCase();
+      }
+
+      function fmt(num) {
+        const n = Number(num) || 0;
+        return state.currency + n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function toMonthly(cost, cycle) {
+        const c = Number(cost) || 0;
+        if (cycle === "weekly") return c * 4.33;
+        if (cycle === "quarterly") return c / 3;
+        if (cycle === "yearly") return c / 12;
+        return c;
+      }
+
+      function daysUntil(dateStr) {
+        if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return null;
+        const [y, m, d] = dateStr.split("-").map(Number);
+        const target = new Date(y, m - 1, d);
+        const now = new Date();
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        return Math.round((target - today) / 86400000);
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        setTimeout(() => el.classList.remove("show"), 2400);
+      }
+
+      // Ebook link visibility
+      if (EBOOK_URL && EBOOK_URL.startsWith("http")) {
+        document.getElementById("ebookCard").style.display = "block";
+        document.getElementById("ebookLink").href = EBOOK_URL;
+      }
+
+      // Navigation
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
+          document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+          btn.classList.add("active");
+          document.getElementById(btn.dataset.tab).classList.add("active");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+
+      // Currency
+      const currencySelect = document.getElementById("currencySelect");
+      currencySelect.value = state.currency;
+      currencySelect.addEventListener("change", () => {
+        state.currency = currencySelect.value;
+        saveState();
+        renderAll();
+      });
+
+      // --- SUBSCRIPTIONS (ADD / EDIT / DELETE / ICS) ---
+      const subForm = document.getElementById("subForm");
+      const editSubIdEl = document.getElementById("editSubId");
+      const cancelSubEditBtn = document.getElementById("cancelSubEditBtn");
+
+      function resetSubForm() {
+        subForm.reset();
+        editSubIdEl.value = "";
+        document.getElementById("subFormTitle").textContent = "Add Subscription or Free Trial";
+        document.getElementById("subSubmitBtn").textContent = "+ Add to Tracker";
+        cancelSubEditBtn.style.display = "none";
+      }
+
+      cancelSubEditBtn.addEventListener("click", resetSubForm);
+
+      subForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("subName").value.trim();
+        const cost = parseFloat(document.getElementById("subCost").value);
+        const cycle = document.getElementById("subCycle").value;
+        const status = document.getElementById("subStatus").value;
+        const renewalDate = document.getElementById("subDate").value;
+        if (!name || isNaN(cost)) return;
+
+        const editId = editSubIdEl.value;
+        if (editId) {
+          const idx = state.subs.findIndex((s) => s.id === editId);
+          if (idx !== -1) {
+            state.subs[idx] = { ...state.subs[idx], name, cost, cycle, status, renewalDate };
+          }
+          showToast("Subscription updated");
+        } else {
+          state.subs.unshift({
+            id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+            name, cost, cycle, status, renewalDate
+          });
+          showToast("Subscription added");
+        }
+        saveState();
+        resetSubForm();
+        renderAll();
+      });
+
+      function downloadICS(sub) {
+        if (!sub.renewalDate || !/^\d{4}-\d{2}-\d{2}$/.test(sub.renewalDate)) {
+          showToast("Edit item and add a renewal date first");
+          return;
+        }
+        const [y, m, d] = sub.renewalDate.split("-").map(Number);
+        const alarm = new Date(y, m - 1, d, 9, 0, 0);
+        alarm.setDate(alarm.getDate() - 2); // 48h before renewal
+        const pad = (n) => String(n).padStart(2, "0");
+        const stamp = `${alarm.getFullYear()}${pad(alarm.getMonth() + 1)}${pad(alarm.getDate())}T090000`;
+        const endStamp = `${alarm.getFullYear()}${pad(alarm.getMonth() + 1)}${pad(alarm.getDate())}T091500`;
+        const ics = [
+          "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//FlowGuard//Subscription Alarm//EN", "BEGIN:VEVENT",
+          `UID:fg-${sub.id}@flowguard.app`, `DTSTAMP:${stamp}`, `DTSTART:${stamp}`, `DTEND:${endStamp}`,
+          `SUMMARY:CANCEL CHECK: ${sub.name} (${fmt(sub.cost)})`,
+          `DESCRIPTION:FlowGuard 48-hour reminder before ${sub.name} renews on ${sub.renewalDate}.`,
+          "BEGIN:VALARM", "TRIGGER:-PT0M", "ACTION:DISPLAY", `DESCRIPTION:Cancel check for ${sub.name}`,
+          "END:VALARM", "END:VEVENT", "END:VCALENDAR"
+        ].join("\r\n");
+
+        const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `Cancel-${sub.name.replace(/[^a-z0-9]/gi, "_")}.ics`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("48h Calendar alarm file downloaded");
+      }
+
+      function renderSubs() {
+        const list = document.getElementById("subList");
+        const banner = document.getElementById("urgentBanner");
+        document.getElementById("subCount").textContent = `${state.subs.length} item${state.subs.length === 1 ? "" : "s"}`;
+
+        let monthlyBurn = 0, monthlySaved = 0;
+        const urgentList = [];
+
+        state.subs.forEach((s) => {
+          const m = toMonthly(s.cost, s.cycle);
+          if (s.status === "active" || s.status === "trial") {
+            monthlyBurn += m;
+            const days = daysUntil(s.renewalDate);
+            if (days !== null && days >= 0 && days <= 3) {
+              urgentList.push(`${s.name} (${days === 0 ? "today" : `in ${days}d`})`);
+            }
+          } else {
+            monthlySaved += m;
+          }
+        });
+
+        if (urgentList.length) {
+          banner.textContent = `Upcoming renewal alert: ${urgentList.join(", ")} — decide whether to keep or cancel now.`;
+          banner.classList.add("show");
+        } else {
+          banner.classList.remove("show");
+        }
+
+        document.getElementById("statMonthlyBurn").textContent = fmt(monthlyBurn);
+        document.getElementById("statYearlyBurn").textContent = fmt(monthlyBurn * 12);
+        document.getElementById("statFiveYearBurn").textContent = fmt(monthlyBurn * 60);
+        document.getElementById("statSavedYear").textContent = fmt(monthlySaved * 12);
+
+        if (!state.subs.length) {
+          list.innerHTML = `<div class="empty-state">No subscriptions added yet. Add your first subscription or free trial above.</div>`;
+          return { monthlyBurn, monthlySaved };
+        }
+
+        list.innerHTML = state.subs.map((s) => {
+          const m = toMonthly(s.cost, s.cycle);
+          const label = s.status === "active" ? "Keep" : s.status;
+          const days = daysUntil(s.renewalDate);
+          let dueTag = "";
+          if ((s.status === "active" || s.status === "trial") && days !== null) {
+            if (days === 0) dueTag = `<span class="badge badge-urgent">Renews Today</span>`;
+            else if (days > 0 && days <= 3) dueTag = `<span class="badge badge-urgent">${days}d left</span>`;
+            else if (days < 0) dueTag = `<span class="badge badge-paused">Date passed</span>`;
+          }
+
+          return `
+            <div class="item-row" data-id="${escapeHtml(s.id)}">
+              <div class="item-top">
+                <div class="item-main">
+                  <div class="avatar ${escapeHtml(s.status)}">${escapeHtml(initials(s.name))}</div>
+                  <div>
+                    <div class="item-title">
+                      ${escapeHtml(s.name)}
+                      <span class="badge badge-${escapeHtml(s.status)}">${escapeHtml(label)}</span>
+                      ${dueTag}
+                    </div>
+                    <div class="item-meta">
+                      ${fmt(s.cost)} / ${escapeHtml(s.cycle)}${s.renewalDate ? ` • Date: ${escapeHtml(s.renewalDate)}` : ""}
+                    </div>
+                  </div>
+                </div>
+                <div class="item-price">
+                  <strong>${fmt(m)}</strong>
+                  <span>/ month</span>
+                </div>
+              </div>
+              <div class="item-actions">
+                <select class="status-select sub-status-select" aria-label="Change status">
+                  <option value="active" ${s.status === "active" ? "selected" : ""}>Keep</option>
+                  <option value="trial" ${s.status === "trial" ? "selected" : ""}>Free Trial</option>
+                  <option value="paused" ${s.status === "paused" ? "selected" : ""}>Pause</option>
+                  <option value="cancelled" ${s.status === "cancelled" ? "selected" : ""}>Cancel</option>
+                </select>
+                <button type="button" class="btn btn-sm btn-outline edit-sub-btn">Edit</button>
+                <button type="button" class="btn btn-sm btn-outline alarm-btn">48h Alarm</button>
+                <button type="button" class="btn btn-sm btn-danger-outline del-sub-btn">Delete</button>
+              </div>
+            </div>`;
+        }).join("");
+
+        list.querySelectorAll(".item-row").forEach((row) => {
+          const id = row.dataset.id;
+          const sub = state.subs.find((x) => x.id === id);
+          row.querySelector(".sub-status-select").addEventListener("change", (e) => {
+            sub.status = e.target.value;
+            saveState();
+            renderAll();
+            showToast("Status updated");
+          });
+          row.querySelector(".edit-sub-btn").addEventListener("click", () => {
+            editSubIdEl.value = sub.id;
+            document.getElementById("subName").value = sub.name;
+            document.getElementById("subCost").value = sub.cost;
+            document.getElementById("subCycle").value = sub.cycle;
+            document.getElementById("subStatus").value = sub.status;
+            document.getElementById("subDate").value = sub.renewalDate || "";
+            document.getElementById("subFormTitle").textContent = "Edit Subscription";
+            document.getElementById("subSubmitBtn").textContent = "Save Changes";
+            cancelSubEditBtn.style.display = "inline-flex";
+            subForm.scrollIntoView({ behavior: "smooth" });
+          });
+          row.querySelector(".alarm-btn").addEventListener("click", () => downloadICS(sub));
+          row.querySelector(".del-sub-btn").addEventListener("click", () => {
+            state.subs = state.subs.filter((x) => x.id !== id);
+            saveState();
+            renderAll();
+          });
+        });
+
+        return { monthlyBurn, monthlySaved };
+      }
+
+      // --- AUTO-FILLED SCRIPTS + MAILTO ---
+      const scriptTypeEl = document.getElementById("scriptType");
+      const scriptSubEl = document.getElementById("scriptSubSelect");
+      const scriptNameEl = document.getElementById("scriptYourName");
+      const scriptEmailEl = document.getElementById("scriptSupportEmail");
+      scriptNameEl.value = state.yourName;
+
+      function populateScriptDropdown() {
+        const current = scriptSubEl.value;
+        scriptSubEl.innerHTML = `<option value="">-- Enter manually --</option>` +
+          state.subs.map((s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)} (${fmt(s.cost)})</option>`).join("");
+        if (state.subs.some((s) => s.id === current)) scriptSubEl.value = current;
+      }
+
+      function buildScript() {
+        const sub = state.subs.find((s) => s.id === scriptSubEl.value);
+        const company = sub ? sub.name : "[Company Name]";
+        const amount = sub ? fmt(sub.cost) : "[Amount]";
+        const rDate = (sub && sub.renewalDate) ? sub.renewalDate : "[Date]";
+        const yourName = scriptNameEl.value.trim() || "[Your Name]";
+        const yourEmail = state.bizEmail || "[Your Email]";
+        const type = scriptTypeEl.value;
+
+        let subject = "", body = "";
+        if (type === "emailCancel") {
+          subject = `Cancellation Request – ${company}`;
+          body = `Hello ${company} Support Team,\n\nPlease cancel my ${company} subscription (${amount}) effective immediately or at the end of my current billing period, and turn off automatic renewal so I am not charged again.\n\nAccount Email: ${yourEmail}\n\nPlease reply with written confirmation that my subscription has been cancelled.\n\nThank you,\n${yourName}`;
+        } else if (type === "refundReq") {
+          subject = `Cancellation and Refund Request – ${company}`;
+          body = `Hello ${company} Support Team,\n\nI noticed a renewal charge of ${amount} on ${rDate} for my ${company} account (${yourEmail}). I did not intend to renew and have not used the service since that charge.\n\nCould you please cancel my subscription immediately and, as a courtesy, issue a refund for this charge?\n\nThank you for your help,\n${yourName}`;
+        } else {
+          subject = `Question About My Plan – ${company}`;
+          body = `Hello ${company} Team,\n\nI enjoy using ${company} and would like to stay a customer, but I am reviewing my budget to lower my monthly expenses.\n\nBefore I pause or switch away, could you let me know if there are any loyalty discounts, lower-cost tiers, or annual offers available on my account (${yourEmail})?\n\nThank you,\n${yourName}`;
+        }
+
+        const fullText = `Subject: ${subject}\n\n${body}`;
+        document.getElementById("scriptOutput").textContent = fullText;
+
+        const to = encodeURIComponent(scriptEmailEl.value.trim());
+        document.getElementById("mailtoScriptBtn").href =
+          `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      }
+
+      [scriptTypeEl, scriptSubEl, scriptEmailEl].forEach((el) => el.addEventListener("change", buildScript));
+      scriptNameEl.addEventListener("input", () => {
+        state.yourName = scriptNameEl.value;
+        saveState();
+        buildScript();
+      });
+
+      document.getElementById("copyScriptBtn").addEventListener("click", async () => {
+        const text = document.getElementById("scriptOutput").textContent;
+        try { await navigator.clipboard.writeText(text); } catch (e) {
+          const ta = document.createElement("textarea");
+          ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+        }
+        showToast("Script copied to clipboard");
+      });
+
+      // --- INVOICES (CREATE / EDIT / TAX / SHARE / PDF) ---
+      const invForm = document.getElementById("invForm");
+      const editInvIdEl = document.getElementById("editInvId");
+      const cancelInvEditBtn = document.getElementById("cancelInvEditBtn");
+      const lineContainer = document.getElementById("lineItemsContainer");
+      const bizNameEl = document.getElementById("bizName");
+      const bizEmailEl = document.getElementById("bizEmail");
+      const invTaxEl = document.getElementById("invTax");
+      bizNameEl.value = state.bizName;
+      bizEmailEl.value = state.bizEmail;
+
+      function addLineRow(desc = "", qty = 1, price = "") {
+        const div = document.createElement("div");
+        div.className = "line-item-row";
+        div.innerHTML = `
+          <input type="text" class="li-desc" placeholder="Service description" value="${escapeHtml(desc)}" required />
+          <input type="number" class="li-qty" min="1" step="1" value="${escapeHtml(qty)}" placeholder="Qty" required />
+          <input type="number" class="li-price" min="0" step="0.01" value="${escapeHtml(price)}" placeholder="Price" required />
+          <button type="button" class="btn btn-sm btn-danger-outline li-del" title="Remove">✕</button>`;
+        div.querySelectorAll("input").forEach((inp) => inp.addEventListener("input", updateInvoiceLiveTotal));
+        div.querySelector(".li-del").addEventListener("click", () => {
+          if (lineContainer.children.length > 1) { div.remove(); updateInvoiceLiveTotal(); }
+        });
+        lineContainer.appendChild(div);
+        updateInvoiceLiveTotal();
+      }
+
+      function getFormLineItems() {
+        return Array.from(lineContainer.querySelectorAll(".line-item-row")).map((row) => ({
+          desc: row.querySelector(".li-desc").value.trim(),
+          qty: parseFloat(row.querySelector(".li-qty").value) || 0,
+          price: parseFloat(row.querySelector(".li-price").value) || 0
+        }));
+      }
+
+      function calcInvoiceTotals(items, taxRate) {
+        const subtotal = items.reduce((s, i) => s + i.qty * i.price, 0);
+        const taxAmt = subtotal * ((parseFloat(taxRate) || 0) / 100);
+        return { subtotal, taxAmt, total: subtotal + taxAmt };
+      }
+
+      function updateInvoiceLiveTotal() {
+        const { total } = calcInvoiceTotals(getFormLineItems(), invTaxEl.value);
+        document.getElementById("invLiveTotal").textContent = fmt(total);
+      }
+
+      invTaxEl.addEventListener("input", updateInvoiceLiveTotal);
+      document.getElementById("addLineBtn").addEventListener("click", () => addLineRow());
+      addLineRow("", 1, "");
+
+      function resetInvForm() {
+        editInvIdEl.value = "";
+        document.getElementById("invFormTitle").textContent = "Create Invoice";
+        document.getElementById("invSubmitBtn").textContent = "Save Invoice";
+        cancelInvEditBtn.style.display = "none";
+        document.getElementById("clientName").value = "";
+        document.getElementById("clientEmail").value = "";
+        document.getElementById("invDue").value = "";
+        document.getElementById("invNotes").value = "";
+        invTaxEl.value = "0";
+        document.getElementById("invNumber").value = `INV-${1001 + state.invoices.length}`;
+        lineContainer.innerHTML = "";
+        addLineRow("", 1, "");
+      }
+
+      cancelInvEditBtn.addEventListener("click", resetInvForm);
+
+      function buildInvoiceObject() {
+        const items = getFormLineItems().filter((i) => i.desc);
+        const taxRate = parseFloat(invTaxEl.value) || 0;
+        const { subtotal, taxAmt, total } = calcInvoiceTotals(items, taxRate);
+        return {
+          id: editInvIdEl.value || Date.now().toString(36),
+          bizName: bizNameEl.value.trim() || "My Business",
+          bizEmail: bizEmailEl.value.trim(),
+          clientName: document.getElementById("clientName").value.trim() || "Client",
+          clientEmail: document.getElementById("clientEmail").value.trim(),
+          number: document.getElementById("invNumber").value.trim() || "INV-1001",
+          dueDate: document.getElementById("invDue").value,
+          notes: document.getElementById("invNotes").value.trim(),
+          taxRate, subtotal, taxAmt, total, items,
+          paid: false,
+          createdAt: new Date().toISOString().slice(0, 10)
+        };
+      }
+
+      function printInvoice(inv) {
+        const area = document.getElementById("print-invoice-area");
+        const taxRate = Number(inv.taxRate) || 0;
+        const subtotal = inv.subtotal !== undefined ? inv.subtotal : inv.total;
+        const taxAmt = inv.taxAmt || 0;
+
+        area.innerHTML = `
+          <div class="inv-sheet-banner">
+            <div>
+              <div style="font-size:11px;letter-spacing:0.1em;color:#94a3b8;font-weight:700;">INVOICE</div>
+              <div style="font-size:24px;font-weight:800;margin-top:2px;">#${escapeHtml(inv.number)}</div>
+              <div style="font-size:12px;color:#cbd5e1;margin-top:4px;">Issued: ${escapeHtml(inv.createdAt)}${inv.dueDate ? ` • Due: ${escapeHtml(inv.dueDate)}` : ""}</div>
+            </div>
+            <div style="text-align:right;">
+              <strong style="font-size:16px;">${escapeHtml(inv.bizName)}</strong>
+              ${inv.bizEmail ? `<div style="font-size:12px;color:#cbd5e1;margin-top:3px;">${escapeHtml(inv.bizEmail)}</div>` : ""}
+            </div>
+          </div>
+          <div style="margin-bottom:18px;">
+            <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:#64748b;font-weight:700;">Bill To</div>
+            <strong style="font-size:16px;">${escapeHtml(inv.clientName)}</strong>
+            ${inv.clientEmail ? `<div style="color:#475569;font-size:13px;">${escapeHtml(inv.clientEmail)}</div>` : ""}
+          </div>
+          <table class="inv-sheet-table">
+            <thead><tr><th>Description</th><th>Qty</th><th>Rate</th><th>Amount</th></tr></thead>
+            <tbody>${inv.items.map((i) => `<tr><td>${escapeHtml(i.desc)}</td><td>${i.qty}</td><td>${fmt(i.price)}</td><td><strong>${fmt(i.qty * i.price)}</strong></td></tr>`).join("")}</tbody>
+          </table>
+          <div class="inv-sheet-totals">
+            ${taxRate > 0 ? `<div class="inv-sheet-row"><span>Subtotal</span><span>${fmt(subtotal)}</span></div><div class="inv-sheet-row"><span>Tax (${taxRate}%)</span><span>${fmt(taxAmt)}</span></div>` : ""}
+            <div class="inv-sheet-total-box"><span>Total</span><span>${fmt(inv.total)}</span></div>
+          </div>
+          ${inv.notes ? `<div style="margin-top:26px;padding:14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;font-size:13px;"><strong>Payment Details / Notes:</strong><br/>${escapeHtml(inv.notes)}</div>` : ""}`;
+        window.print();
+      }
+
+      async function shareInvoice(inv) {
+        const lines = inv.items.map((i) => `• ${i.desc} (x${i.qty}): ${fmt(i.qty * i.price)}`).join("\n");
+        const text = `INVOICE #${inv.number} from ${inv.bizName}\nFor: ${inv.clientName}\n${lines}\nTotal: ${fmt(inv.total)}${inv.dueDate ? `\nDue: ${inv.dueDate}` : ""}${inv.notes ? `\nPayment: ${inv.notes}` : ""}`;
+        if (navigator.share) {
+          try { await navigator.share({ title: `Invoice ${inv.number}`, text }); return; } catch (e) {}
+        }
+        try { await navigator.clipboard.writeText(text); } catch (e) {
+          const ta = document.createElement("textarea");
+          ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+        }
+        showToast("Invoice summary copied to share");
+      }
+
+      document.getElementById("previewPrintBtn").addEventListener("click", () => {
+        const inv = buildInvoiceObject();
+        if (!inv.items.length) { showToast("Add at least one line item"); return; }
+        printInvoice(inv);
+      });
+
+      invForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const inv = buildInvoiceObject();
+        if (!inv.items.length) { showToast("Add at least one line item description"); return; }
+        state.bizName = inv.bizName;
+        state.bizEmail = inv.bizEmail;
+
+        const editId = editInvIdEl.value;
+        if (editId) {
+          const idx = state.invoices.findIndex((x) => x.id === editId);
+          if (idx !== -1) {
+            inv.paid = state.invoices[idx].paid;
+            inv.createdAt = state.invoices[idx].createdAt;
+            state.invoices[idx] = inv;
+          }
+          showToast("Invoice updated");
+        } else {
+          state.invoices.unshift(inv);
+          showToast("Invoice saved");
+        }
+        saveState();
+        resetInvForm();
+        renderAll();
+      });
+
+      function renderInvoices() {
+        const list = document.getElementById("invList");
+        document.getElementById("invCount").textContent = `${state.invoices.length} invoice${state.invoices.length === 1 ? "" : "s"}`;
+        let paidTotal = 0, pendingTotal = 0;
+        state.invoices.forEach((inv) => {
+          if (inv.paid) paidTotal += Number(inv.total) || 0;
+          else pendingTotal += Number(inv.total) || 0;
+        });
+        document.getElementById("statPaidTotal").textContent = fmt(paidTotal);
+        document.getElementById("statPendingTotal").textContent = fmt(pendingTotal);
+
+        if (!state.invoices.length) {
+          list.innerHTML = `<div class="empty-state">No invoices saved yet. Fill in the form above to create your first real invoice.</div>`;
+          return { paidTotal, pendingTotal };
+        }
+
+        list.innerHTML = state.invoices.map((inv) => `
+          <div class="item-row" data-id="${escapeHtml(inv.id)}">
+            <div class="item-top">
+              <div class="item-main">
+                <div class="avatar ${inv.paid ? "cancelled" : "trial"}">${escapeHtml(initials(inv.clientName))}</div>
+                <div>
+                  <div class="item-title">
+                    ${escapeHtml(inv.clientName)}
+                    <span class="badge ${inv.paid ? "badge-paid" : "badge-unpaid"}">${inv.paid ? "Paid" : "Unpaid"}</span>
+                  </div>
+                  <div class="item-meta">#${escapeHtml(inv.number)} • ${escapeHtml(inv.createdAt)}${inv.dueDate ? ` • Due ${escapeHtml(inv.dueDate)}` : ""}</div>
+                </div>
+              </div>
+              <div class="item-price">
+                <strong>${fmt(inv.total)}</strong>
+                <span>total</span>
+              </div>
+            </div>
+            <div class="item-actions">
+              <button type="button" class="btn btn-sm btn-outline toggle-paid-btn">${inv.paid ? "Mark Unpaid" : "Mark Paid"}</button>
+              <button type="button" class="btn btn-sm btn-outline edit-inv-btn">Edit</button>
+              <button type="button" class="btn btn-sm btn-outline share-inv-btn">Share</button>
+              <button type="button" class="btn btn-sm btn-outline print-inv-btn">PDF</button>
+              <button type="button" class="btn btn-sm btn-danger-outline del-inv-btn">Delete</button>
+            </div>
+          </div>`).join("");
+
+        list.querySelectorAll(".item-row").forEach((row) => {
+          const id = row.dataset.id;
+          const inv = state.invoices.find((x) => x.id === id);
+          row.querySelector(".toggle-paid-btn").addEventListener("click", () => {
+            inv.paid = !inv.paid; saveState(); renderAll();
+          });
+          row.querySelector(".edit-inv-btn").addEventListener("click", () => {
+            editInvIdEl.value = inv.id;
+            bizNameEl.value = inv.bizName;
+            bizEmailEl.value = inv.bizEmail || "";
+            document.getElementById("clientName").value = inv.clientName;
+            document.getElementById("clientEmail").value = inv.clientEmail || "";
+            document.getElementById("invNumber").value = inv.number;
+            document.getElementById("invDue").value = inv.dueDate || "";
+            document.getElementById("invNotes").value = inv.notes || "";
+            invTaxEl.value = inv.taxRate || 0;
+            lineContainer.innerHTML = "";
+            inv.items.forEach((it) => addLineRow(it.desc, it.qty, it.price));
+            document.getElementById("invFormTitle").textContent = `Edit Invoice #${inv.number}`;
+            document.getElementById("invSubmitBtn").textContent = "Update Invoice";
+            cancelInvEditBtn.style.display = "inline-flex";
+            invForm.scrollIntoView({ behavior: "smooth" });
+          });
+          row.querySelector(".share-inv-btn").addEventListener("click", () => shareInvoice(inv));
+          row.querySelector(".print-inv-btn").addEventListener("click", () => printInvoice(inv));
+          row.querySelector(".del-inv-btn").addEventListener("click", () => {
+            state.invoices = state.invoices.filter((x) => x.id !== id); saveState(); renderAll();
+          });
+        });
+
+        return { paidTotal, pendingTotal };
+      }
+
+      // --- CHECKLIST, GOAL, CSV & BACKUP ---
+      function renderChecklist() {
+        const box = document.getElementById("checklistBox");
+        let done = 0;
+        box.innerHTML = CHECKLIST_ITEMS.map((text, idx) => {
+          const checked = Boolean(state.checklist[idx]);
+          if (checked) done++;
+          return `
+            <label class="checklist-item ${checked ? "checked" : ""}">
+              <input type="checkbox" data-idx="${idx}" ${checked ? "checked" : ""} />
+              <span>${escapeHtml(text)}</span>
+            </label>`;
+        }).join("");
+        document.getElementById("checkProgress").textContent = `${done} / ${CHECKLIST_ITEMS.length} done`;
+        box.querySelectorAll("input[type='checkbox']").forEach((cb) => {
+          cb.addEventListener("change", () => {
+            state.checklist[Number(cb.dataset.idx)] = cb.checked;
+            saveState();
+            renderChecklist();
+          });
+        });
+      }
+
+      const goalInput = document.getElementById("goalInput");
+      goalInput.value = state.goal;
+      goalInput.addEventListener("input", () => { state.goal = goalInput.value; saveState(); });
+
+      document.getElementById("csvBtn").addEventListener("click", () => {
+        const csvCell = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+        const rows = [["Type", "Name / Client", "Amount", "Cycle / Invoice #", "Status", "Date"]];
+        state.subs.forEach((s) => rows.push(["Subscription", s.name, s.cost, s.cycle, s.status, s.renewalDate || ""]));
+        state.invoices.forEach((i) => rows.push(["Invoice", i.clientName, i.total, i.number, i.paid ? "Paid" : "Unpaid", i.createdAt]));
+        const csv = rows.map((r) => r.map(csvCell).join(",")).join("\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = `FlowGuard-Export-${new Date().toISOString().slice(0, 10)}.csv`;
+        a.click(); URL.revokeObjectURL(url); showToast("Spreadsheet (.csv) downloaded");
+      });
+
+      document.getElementById("exportBtn").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = `FlowGuard-Backup-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click(); URL.revokeObjectURL(url); showToast("Backup exported");
+      });
+
+      document.getElementById("importInput").addEventListener("change", (e) => {
+        const file = e.target.files[0]; if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const p = JSON.parse(reader.result);
+            state = {
+              currency: p.currency || "$", bizName: p.bizName || "", bizEmail: p.bizEmail || "",
+              yourName: p.yourName || "", goal: p.goal || "",
+              checklist: Array.isArray(p.checklist) ? p.checklist : [],
+              subs: Array.isArray(p.subs) ? p.subs : [],
+              invoices: Array.isArray(p.invoices) ? p.invoices : []
+            };
+            saveState();
+            currencySelect.value = state.currency;
+            bizNameEl.value = state.bizName;
+            bizEmailEl.value = state.bizEmail;
+            scriptNameEl.value = state.yourName;
+            goalInput.value = state.goal;
+            renderAll();
+            showToast("Backup restored");
+          } catch (err) { showToast("Invalid backup file"); }
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById("clearBtn").addEventListener("click", () => {
+        if (!confirm("Reset all FlowGuard data on this phone? Export a backup first if needed.")) return;
+        state = { currency: state.currency, bizName: "", bizEmail: "", yourName: "", goal: "", checklist: [], subs: [], invoices: [] };
+        saveState();
+        bizNameEl.value = ""; bizEmailEl.value = ""; scriptNameEl.value = ""; goalInput.value = "";
+        resetSubForm(); resetInvForm(); renderAll();
+        showToast("All data reset");
+      });
+
+      function renderAll() {
+        const { monthlyBurn, monthlySaved } = renderSubs();
+        const { paidTotal, pendingTotal } = renderInvoices();
+        populateScriptDropdown();
+        buildScript();
+        renderChecklist();
+        updateInvoiceLiveTotal();
+
+        const yearlyBurn = monthlyBurn * 12, yearlyRecovered = monthlySaved * 12;
+        document.getElementById("cfMoneyIn").textContent = fmt(paidTotal);
+        document.getElementById("cfPending").textContent = fmt(pendingTotal);
+        document.getElementById("cfBurnYear").textContent = "-" + fmt(yearlyBurn);
+        document.getElementById("cfRecoveredYear").textContent = "+" + fmt(yearlyRecovered);
+        document.getElementById("cfNet").textContent = fmt(paidTotal - yearlyBurn);
+
+        const totalVol = paidTotal + yearlyBurn;
+        if (totalVol > 0) {
+          const inPct = Math.round((paidTotal / totalVol) * 100);
+          document.getElementById("ratioIn").style.width = inPct + "%";
+          document.getElementById("ratioOut").style.width = (100 - inPct) + "%";
+          document.getElementById("ratioText").textContent = `${inPct}% Income / ${100 - inPct}% Burn`;
+        } else {
+          document.getElementById("ratioIn").style.width = "50%";
+          document.getElementById("ratioOut").style.width = "50%";
+          document.getElementById("ratioText").textContent = "Add data to see ratio";
+        }
+      }
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
